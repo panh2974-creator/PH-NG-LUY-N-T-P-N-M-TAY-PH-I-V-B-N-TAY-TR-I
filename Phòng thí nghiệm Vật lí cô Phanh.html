@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thí nghiệm Vật lí cô Phanh</title>
+<meta name="claude:search" content="Trang học và luyện tập hai quy tắc bàn tay trong bài Từ trường: quy tắc nắm tay phải cho dây dẫn thẳng và ống dây, quy tắc bàn tay trái cho lực điện từ. Có thí nghiệm mô phỏng ống dây và dây dẫn giữa hai cực nam châm, hình vẽ bàn tay, và bài luyện tập ngẫu nhiên có chấm điểm, chế độ kiểm tra 10 câu. Physics lab, right-hand grip rule, Fleming left-hand rule quiz. Hình minh hoạ là mô hình 3D xoay được: dây dẫn, ống dây, nam châm và bàn tay. Có nút Facebook nổi ở góc và phần liên hệ cuối trang.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1020);--ink:light-dark(#141a33,#eef0fb);--mute:light-dark(#4a5275,#aab1d6);--band:light-dark(#1f40c8,#142463);--card:light-dark(#fff,#161b34);--line:light-dark(#d7dcef,#2d3563);--soft:light-dark(#f1f4ff,#1b2142);--I:light-dark(#e2381f,#ff6a4d);--B:light-dark(#1764e8,#62a0ff);--F:light-dark(#b4169f,#f065dc);--N:#e0342a;--S:#2256d8;--rod:light-dark(#c98446,#b8743a);--ok:light-dark(#0b7a43,#4fd18b);--no:light-dark(#c62828,#ff7a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",sans-serif;line-height:1.1;margin:0}
+p{margin:0}.in{max-width:1240px;margin:auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.blue{background:var(--band);color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+svg text{font-family:Lexend,sans-serif}html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vw,36px)}
+nav b{font:700 17px Lexend,sans-serif}nav div{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;border:2px solid #ffffff55;font-weight:600;font-size:15px}
+nav a:hover{background:#ffffff22}
+#hero h1{font-size:clamp(32px,5vw,52px);max-width:16em}
+#hero .lead{margin-top:12px;font-size:17px;max-width:44em;color:#e5eaff}
+.benches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.bench{background:var(--card);color:var(--ink);border-radius:18px;padding:16px 16px 18px;display:grid;gap:10px}
+.bench h3{font-size:19px}.bench svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
+.cap{font-weight:600;min-height:3.2em}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--band);background:var(--band);color:#fff;font-weight:600}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+.cond{transition:transform .6s cubic-bezier(.3,1.4,.6,1)}
+@media(max-width:780px){.benches{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="hero" class="band blue"><div class="in">
+<nav><b>Vật lý cô Phanh <span style="font:600 14px 'Be Vietnam Pro',sans-serif;opacity:.85">· Lớp học Học Bá Đà Nẵng</span></b><div><a href="#tay-phai">Nắm tay phải</a><a href="#tay-trai">Bàn tay trái</a><a href="#luyen-tap">Luyện tập</a></div></nav>
+<h1>Phòng thí nghiệm Vật lí cô Phanh</h1>
+<p class="lead">Hai quy tắc bàn tay của bài Từ trường. Bấm các nút để đổi chiều dòng điện và nam châm, đọc cách đặt tay, rồi luyện đến khi tay em tự làm đúng.</p>
+<div class="benches">
+<div class="bench"><h3>Ống dây có dòng điện</h3><svg id="h1s" viewBox="0 0 400 300" role="img" aria-label="Ống dây, kim nam châm và đường sức từ"></svg>
+<p class="cap" id="h1c"></p><div class="btns"><button class="btn" id="h1b">Đảo chiều dòng điện</button></div></div>
+<div class="bench"><h3>Dây dẫn giữa hai cực nam châm</h3><svg id="h2s" viewBox="0 0 400 300" role="img" aria-label="Dây dẫn đặt giữa hai cực nam châm và lực điện từ"></svg>
+<p class="cap" id="h2c"></p><div class="btns"><button class="btn" id="h2i">Đảo chiều dòng điện</button><button class="btn alt" id="h2m">Đảo cực nam châm</button></div></div>
+</div></div></header>
+
+<style>
+.key{background:var(--soft);border-bottom:1px solid var(--line)}
+.key .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-weight:600;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:8px}.chip i{width:26px;height:6px;border-radius:3px;display:inline-block}
+</style>
+<div class="key band" style="padding-block:14px"><div class="in">
+<span class="chip"><i style="background:var(--I)"></i>Dòng điện I</span>
+<span class="chip"><i style="background:var(--B)"></i>Đường sức từ B</span>
+<span class="chip"><i style="background:var(--F)"></i>Lực điện từ F</span>
+<span>⊙ hướng ra phía trước trang giấy (về phía em)</span><span>⊗ hướng vào trong trang giấy</span>
+</div></div>
+
+<style>
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 48px;align-items:start}
+.rule h2{font-size:clamp(28px,4vw,42px)}
+.state{margin-top:14px;font-size:18px;font-weight:600;border-left:5px solid var(--c);padding:4px 0 4px 16px}
+.rule ol{margin:18px 0 0;padding-left:1.3em;display:grid;gap:8px}.rule li::marker{font-weight:700;color:var(--c)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig{margin:0;background:var(--soft);border-radius:16px;padding:12px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:15px;font-weight:600;padding:4px 4px 0}
+.fig figcaption span{display:block;font-weight:400;color:var(--mute)}
+.when{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.when div{border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.when b{display:block;font-size:16px}
+@media(max-width:860px){.rule{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs,.when{grid-template-columns:minmax(0,1fr)}}
+.v3w{display:grid;gap:10px}
+.v3{position:relative;height:clamp(330px,46vw,470px);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.v3 canvas{display:block;width:100%;height:100%;cursor:grab}.v3 canvas:active{cursor:grabbing}
+.drag{position:absolute;left:14px;top:10px;margin:0;font-size:13px;color:var(--mute);pointer-events:none}
+.cap3{font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.v3w .btn.alt{min-height:44px}
+.tabs [aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+</style>
+<section id="tay-phai" class="band" style="--c:var(--B)"><div class="in rule">
+<div>
+<h2>Quy tắc nắm tay phải: tìm từ trường do dòng điện sinh ra</h2>
+<p class="state">Ống dây: nắm bàn tay phải, đặt sao cho bốn ngón tay hướng theo chiều dòng điện chạy qua các vòng dây, thì ngón tay cái choãi ra chỉ chiều đường sức từ trong lòng ống dây.</p>
+<ol>
+<li><b>Dây dẫn thẳng:</b> ngón cái choãi ra, đặt dọc theo dây và chỉ chiều dòng điện. Bốn ngón khum lại quanh dây cho biết chiều đường sức (các vòng tròn đồng tâm quanh dây).</li>
+<li><b>Ống dây:</b> bốn ngón tay khum theo chiều dòng điện trong các vòng dây; ngón cái chỉ chiều đường sức trong lòng ống.</li>
+<li><b>Tìm cực:</b> đầu ống mà ngón cái chỉ tới là cực Bắc (N), vì đường sức đi ra từ cực Bắc. Đầu kia là cực Nam (S).</li>
+<li><b>Kim nam châm</b> đặt trên trục ống dây nằm dọc theo đường sức: cực Bắc của kim chỉ cùng chiều ngón cái.</li>
+</ol>
+</div>
+<div class="v3w" id="w3a" hidden>
+<div class="tabs"><button class="btn alt" id="a-wire" aria-pressed="true">Dây dẫn thẳng</button><button class="btn alt" id="a-coil" aria-pressed="false">Ống dây</button></div>
+<div class="v3" id="v3a"><p class="drag">Kéo để xoay · cuộn hoặc chụm hai ngón để phóng to</p></div>
+<p class="cap3" id="c3a"></p>
+<div class="btns"><button class="btn" id="a-flip">Đảo chiều dòng điện</button><button class="btn alt" id="a-hand">Ẩn bàn tay</button><button class="btn alt" id="a-home">Góc nhìn ban đầu</button></div>
+</div>
+<div class="figs" id="fbA">
+<figure class="fig"><svg viewBox="0 0 320 300" id="rhand" role="img" aria-label="Bàn tay phải nắm dây dẫn thẳng"></svg><figcaption>Dây dẫn thẳng<span>Ngón cái theo I, bốn ngón khum theo B.</span></figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 400 300" id="rcoil" role="img" aria-label="Ống dây, chiều dòng điện và cực từ"></svg><figcaption>Ống dây<span>Bốn ngón theo I trong vòng dây, ngón cái chỉ cực N.</span></figcaption></figure>
+</div></div></section>
+
+<section id="tay-trai" class="band" style="--c:var(--F);background:var(--soft)"><div class="in rule">
+<div>
+<h2>Quy tắc bàn tay trái: tìm lực từ tác dụng lên dây</h2>
+<p class="state">Đặt bàn tay trái sao cho các đường sức từ hướng vào lòng bàn tay, chiều từ cổ tay đến ngón tay giữa hướng theo chiều dòng điện, thì ngón tay cái choãi ra 90° chỉ chiều của lực điện từ.</p>
+<ol>
+<li>Xoè bàn tay trái, ngón cái choãi ra vuông góc với bốn ngón.</li>
+<li>Xoay tay cho đường sức từ đâm vào lòng bàn tay. Nhớ: bên ngoài nam châm, đường sức đi ra từ cực N, đi vào cực S.</li>
+<li>Giữ lòng bàn tay như vậy, xoay cho chiều cổ tay → ngón giữa trùng chiều dòng điện.</li>
+<li>Ngón cái chỉ chiều lực điện từ F. Biết hai trong ba đại lượng thì luôn tìm được đại lượng còn lại.</li>
+</ol>
+<div class="when">
+<div><b>Dùng tay phải khi</b>biết dòng điện, cần tìm từ trường (đường sức, cực của ống dây).</div>
+<div><b>Dùng tay trái khi</b>dây có dòng điện nằm trong từ trường, cần tìm lực (hoặc ngược lại).</div>
+</div>
+</div>
+<div class="v3w" id="w3b" hidden>
+<div class="v3" id="v3b"><p class="drag">Kéo để xoay · cuộn hoặc chụm hai ngón để phóng to</p></div>
+<p class="cap3" id="c3b"></p>
+<div class="btns"><button class="btn" id="b-i">Đảo chiều dòng điện</button><button class="btn alt" id="b-m">Đảo cực nam châm</button><button class="btn alt" id="b-hand">Ẩn bàn tay</button><button class="btn alt" id="b-home">Góc nhìn ban đầu</button></div>
+</div>
+<div class="figs" id="fbB" style="grid-template-columns:minmax(0,1fr)">
+<figure class="fig" style="background:var(--card)"><svg viewBox="0 0 320 300" id="lhand" role="img" aria-label="Bàn tay trái: lòng bàn tay hứng đường sức, ngón giữa theo dòng điện, ngón cái chỉ lực" style="max-height:380px"></svg><figcaption>Lòng bàn tay trái hướng về phía em<span>Đường sức ⊗ đâm vào lòng bàn tay, cổ tay → ngón giữa là I (hướng lên), ngón cái chỉ F (sang trái).</span></figcaption></figure>
+</div></div></section>
+
+<style>
+#loi h2{font-size:clamp(26px,3.5vw,36px)}
+.mist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.mist div{border-top:4px solid var(--I);padding-top:12px;font-size:15px}.mist b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:860px){.mist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="loi" class="band"><div class="in">
+<h2>Bốn lỗi học sinh hay mắc</h2>
+<div class="mist">
+<div><b>Dùng nhầm tay</b>Tìm từ trường của dòng điện thì tay phải. Tìm lực lên dây trong từ trường thì tay trái.</div>
+<div><b>Nhầm chiều đường sức</b>Bên ngoài nam châm, đường sức đi từ cực Bắc sang cực Nam. Trong lòng ống dây, đi từ S sang N.</div>
+<div><b>Đọc nhầm ⊙ và ⊗</b>⊙ là mũi tên lao về phía em (thấy đầu nhọn). ⊗ là đuôi mũi tên bay ra xa (thấy cánh chữ thập).</div>
+<div><b>Dùng ngón trỏ thay ngón giữa</b>Chiều dòng điện tính từ cổ tay đến ngón giữa. Nếu dây song song với đường sức thì không có lực.</div>
+</div></div></section>
+
+<style>
+#luyen-tap h2{font-size:clamp(30px,4.5vw,46px)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:end;justify-content:space-between}
+.ph p{color:#e5eaff;max-width:36em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:20px 0 16px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid #ffffff70;border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;border:0;background:none;padding:0 14px;font-weight:600;color:#fff}
+.seg [aria-pressed=true]{background:#fff;color:var(--band)}
+.pc{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(14px,2.4vw,26px)}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:700;color:var(--mute)}
+#dots{display:flex;gap:5px;align-items:center}#dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+#dots .ok{background:var(--ok)}#dots .no{background:var(--no)}
+.qg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 30px;margin-top:12px;align-items:start}
+#qs{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px}
+.qt{font-size:19px;font-weight:700;line-height:1.4}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+#opts button{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;text-align:start;padding:6px 12px;display:flex;gap:10px;align-items:center}
+#opts button:hover:not(:disabled){border-color:var(--band)}
+#opts button span{font-size:22px;width:1.2em;text-align:center}
+#opts .ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+#opts .no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--card))}
+#opts button:disabled{cursor:default}
+#fb{margin-top:14px;font-size:16px}#fb b{display:block;font-size:18px}
+#fb .ok{color:var(--ok)}#fb .no{color:var(--no)}
+#hx{margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts .btn:disabled{opacity:.4;cursor:default}
+#res{text-align:center;padding:30px 10px}#res h3{font-size:clamp(40px,7vw,64px)}#res p{margin:10px auto 18px;max-width:30em;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,.6fr)) minmax(0,2fr);gap:16px 26px;margin-top:22px;align-items:end}
+.big{font:700 clamp(30px,4vw,44px)/1 Lexend,sans-serif}.stats small{display:block;color:#d3dbff;font-size:14px;margin-top:4px}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar div{height:12px;background:#ffffff30;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#ffb703}
+#clr{background:none;border:0;color:#d3dbff;text-decoration:underline;padding:8px 0;font-size:14px}
+@media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.bars{grid-column:1/-1}}
+@media(max-width:420px){#opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="luyen-tap" class="band blue"><div class="in">
+<div class="ph"><h2>Luyện tập</h2><p>Mỗi câu được tạo ngẫu nhiên. Đặt tay thật theo hình rồi chọn đáp án; phím 1 đến 6 để chọn, Enter để sang câu tiếp.</p></div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Chủ đề"><button id="tp-all">Trộn tất cả</button><button id="tp-wire">Dây dẫn thẳng</button><button id="tp-coil">Ống dây</button><button id="tp-lh">Bàn tay trái</button></div>
+<div class="seg" role="group" aria-label="Chế độ"><button id="md-free">Luyện tự do</button><button id="md-test">Kiểm tra 10 câu</button></div>
+</div>
+<div class="pc">
+<div id="qa">
+<div class="qh"><span id="qn"></span><span id="dots"></span></div>
+<div class="qg">
+<svg id="qs" viewBox="0 0 400 300" role="img" aria-label="Hình vẽ câu hỏi"></svg>
+<div><p class="qt" id="qt"></p><div id="opts"></div><div id="fb" aria-live="polite"></div><p id="hx" hidden></p>
+<div class="acts"><button class="btn alt" id="hint">Gợi ý</button><button class="btn" id="next">Câu tiếp</button></div></div>
+</div></div>
+<div id="res" hidden><h3 id="rs"></h3><p id="rm"></p><button class="btn" id="again">Làm bài mới</button></div>
+</div>
+<div class="stats">
+<div><div class="big" id="s1"></div><small>trả lời đúng</small></div>
+<div><div class="big" id="s2"></div><small>chuỗi đúng liên tiếp</small></div>
+<div><div class="big" id="s3"></div><small>kỷ lục chuỗi</small></div>
+<div><div class="bars" id="bars"></div><button id="clr">Xoá điểm, làm lại từ đầu</button></div>
+</div>
+</div></section>
+
+<style>
+.foot{background:var(--soft)}
+.foot .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 40px;align-items:center}
+.foot h2{font-size:clamp(26px,3.5vw,36px)}
+.foot .sub{font-weight:600;font-size:17px;margin-top:6px}
+.foot .note{grid-column:1/-1;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.ct{display:grid;gap:10px}
+.ct a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-radius:14px;text-decoration:none;font-weight:700;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--line)}
+.ct a:hover{border-color:#1877f2}
+.ct svg{width:36px;height:36px;flex:none}
+.ct small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+#fbf{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#1877f2;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:10;transition:transform .2s}
+#fbf:hover{transform:scale(1.08)}#fbf svg{width:30px;height:30px}
+@media(max-width:700px){.foot .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot"><div class="in">
+<div><h2>Vật lý cô Phanh</h2><p class="sub">Lớp học Học Bá Đà Nẵng</p><p style="margin-top:8px;color:var(--mute)">Em cần hỏi bài hay muốn đăng ký học, liên hệ cô qua điện thoại hoặc Facebook nhé.</p></div>
+<div class="ct">
+<a href="tel:0799328843"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--I)"/><path d="M13.2 9.5c.6-.2 1.3 0 1.6.6l1.6 3.2c.3.6.1 1.3-.4 1.7l-1.3 1c.9 2 2.6 3.7 4.6 4.6l1-1.3c.4-.5 1.1-.7 1.7-.4l3.2 1.6c.6.3.8 1 .6 1.6l-.6 1.9c-.3.8-1.1 1.3-1.9 1.2C15.7 24.6 11.4 20.3 10.8 12.7c-.1-.8.4-1.6 1.2-1.9z" fill="#fff"/></svg><span>0799 328 843<small>Gọi điện cho cô</small></span></a>
+<a href="https://www.facebook.com/phuong.anhhh2/" target="_blank" rel="noopener"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#1877f2"/><path d="M20.2 29V19.6h3.1l.5-3.7h-3.6v-2.3c0-1.1.3-1.8 1.8-1.8h1.9V8.5c-.3 0-1.5-.2-2.8-.2-2.8 0-4.6 1.7-4.6 4.8v2.8h-3.1v3.7h3.1V29z" fill="#fff"/></svg><span>Facebook cô Phanh<small>facebook.com/phuong.anhhh2</small></span></a>
+</div>
+<p class="note">Phòng thí nghiệm Vật lý cô Phanh · Bài Từ trường và Lực điện từ. Điểm luyện tập chỉ lưu trên trình duyệt của máy em đang dùng.</p>
+</div></footer>
+<a id="fbf" href="https://www.facebook.com/phuong.anhhh2/" target="_blank" rel="noopener" aria-label="Mở Facebook của cô Phanh" title="Facebook cô Phanh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.2c0-1 .3-1.6 1.6-1.6h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.4v3.3h2.8V22z" fill="#fff"/></svg></a>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const V={R:[1,0,0],L:[-1,0,0],U:[0,1,0],D:[0,-1,0],O:[0,0,1],I:[0,0,-1]},K=Object.keys(V);
+const key=v=>K.find(k=>V[k].every((x,i)=>x===v[i]));
+const X=(a,b)=>{const p=V[a],q=V[b];return key([p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]])};
+const dot=(a,b)=>V[a].reduce((s,x,i)=>s+x*V[b][i],0);
+const flat=k=>'RLUD'.includes(k),sv=k=>[V[k][0],-V[k][1]],pick=a=>a[Math.floor(Math.random()*a.length)];
+const NAME={R:'sang phải',L:'sang trái',U:'hướng lên',D:'hướng xuống',O:'ra phía trước trang giấy (⊙)',I:'vào trong trang giấy (⊗)'};
+const SYM={R:'→',L:'←',U:'↑',D:'↓',O:'⊙',I:'⊗'},SHORT={R:'Sang phải',L:'Sang trái',U:'Hướng lên',D:'Hướng xuống',O:'Ra phía trước',I:'Vào trong'};
+const cI='var(--I)',cB='var(--B)',cF='var(--F)';
+
+/* vẽ */
+const f1=n=>+n.toFixed(1);
+const arrow=(x1,y1,x2,y2,c,w=5)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.6+4,e=[x2-h*.75*Math.cos(a),y2-h*.75*Math.sin(a)];
+  return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(e[0])}" y2="${f1(e[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${[[x2,y2],[x2-h*Math.cos(a-.42),y2-h*Math.sin(a-.42)],[x2-h*Math.cos(a+.42),y2-h*Math.sin(a+.42)]].map(p=>p.map(f1).join(',')).join(' ')}" fill="${c}"/>`};
+const sym=(x,y,r,t,c,w=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--card)" stroke="${c}" stroke-width="${w}"/>`+(t==='O'?`<circle cx="${x}" cy="${y}" r="${f1(r*.3)}" fill="${c}"/>`:`<path d="M${f1(x-r*.55)} ${f1(y-r*.55)}L${f1(x+r*.55)} ${f1(y+r*.55)}M${f1(x+r*.55)} ${f1(y-r*.55)}L${f1(x-r*.55)} ${f1(y+r*.55)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);
+const txt=(x,y,s,c,z=18)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c}" font-size="${z}" font-weight="700" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+const ask=(x,y,c,l='')=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="17" fill="var(--card)" stroke="${c}" stroke-width="3" stroke-dasharray="5 4"/>`+txt(x,y,'?',c,20)+(l?txt(x+30,y,l,c,18):'');
+const mag=(x,y,w,h,p)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--${p})"/>`+txt(x+w/2,y+h/2,p,'#fff',26);
+
+function lhSVG(q,show){
+  const cx=200,cy=150,{B,I,F}=q,uB=!show&&q.u==='B',uI=!show&&q.u==='I',uF=!show&&q.u==='F',mags=flat(B)&&!uB;
+  let s='',c='';
+  if(uB)s+=ask(40,36,cB,'B');
+  else if(mags){const h='RL'.includes(B),d=sv(B),hd=(x,y)=>arrow(x-12*d[0],y-12*d[1],x+12*d[0],y+12*d[1],cB,2.5);
+    if(h){const nl=B==='R';s+=mag(8,60,56,180,nl?'N':'S')+mag(336,60,56,180,nl?'S':'N');for(const y of[90,150,210])s+=`<line x1="70" y1="${y}" x2="330" y2="${y}" stroke="${cB}" stroke-width="2" opacity=".5"/>`+hd(125,y)+hd(275,y)}
+    else{const nb=B==='U';s+=mag(80,8,240,48,nb?'S':'N')+mag(80,244,240,48,nb?'N':'S');for(const x of[115,200,285])s+=`<line x1="${x}" y1="62" x2="${x}" y2="238" stroke="${cB}" stroke-width="2" opacity=".5"/>`+hd(x,98)+hd(x,202)}}
+  else for(const gx of[50,120,190,260,330])for(const gy of[45,115,185,255]){if(Math.abs(gx-200)<24||Math.hypot(gx-252,gy-98)<32)continue;s+=sym(gx,gy,11,B,cB,2.5)}
+  if(flat(I)){const hz='RL'.includes(I),ax=hz?[1,0]:[0,1],L=hz?(mags?120:165):(mags?88:125),d=sv(I),p=[ax[1],-ax[0]];
+    c+=`<line x1="${cx-ax[0]*L}" y1="${cy-ax[1]*L}" x2="${cx+ax[0]*L}" y2="${cy+ax[1]*L}" stroke="var(--rod)" stroke-width="12" stroke-linecap="round"/>`;
+    if(uI)c+=ask(cx+ax[0]*L*.6+p[0]*30,cy+ax[1]*L*.6+p[1]*30,cI,'I');
+    else c+=arrow(cx+d[0]*30,cy+d[1]*30,cx+d[0]*(L-4),cy+d[1]*(L-4),cI,5)+txt(cx+d[0]*L*.6+p[0]*24,cy+d[1]*L*.6+p[1]*24,'I',cI,20)}
+  else c+=`<circle cx="${cx}" cy="${cy}" r="23" fill="var(--rod)"/>`+(uI?ask(cx,cy,cI):sym(cx,cy,14,I,cI)+txt(cx+34,cy+30,'I',cI,20));
+  if(uF)c+=ask(252,98,cF,'F');
+  else if(flat(F)){const d=sv(F),p=[d[1],-d[0]];c+=arrow(cx+d[0]*28,cy+d[1]*28,cx+d[0]*102,cy+d[1]*102,cF,6)+txt(cx+d[0]*80+p[0]*22,cy+d[1]*80+p[1]*22,'F',cF,20)}
+  else c+=sym(252,98,15,F,cF)+txt(280,98,'F',cF,20);
+  return s+`<g class="cond">${c}</g>`}
+
+function wireSVG(q,show){
+  const cx=200,cy=150,{I,r,B}=q,uB=!show&&q.u==='B',uI=!show&&q.u==='I',m=sv(r);let s='';
+  if(flat(I)){const hz='RL'.includes(I),ax=hz?[1,0]:[0,1],L=hz?180:135,d=sv(I),M=[cx+m[0]*85,cy+m[1]*85];
+    s+=`<line x1="${cx-ax[0]*L}" y1="${cy-ax[1]*L}" x2="${cx+ax[0]*L}" y2="${cy+ax[1]*L}" stroke="var(--rod)" stroke-width="8" stroke-linecap="round"/>`;
+    s+=uI?ask(cx,cy,cI):arrow(cx-d[0]*45,cy-d[1]*45,cx+d[0]*45,cy+d[1]*45,cI,5)+txt(cx-m[0]*26,cy-m[1]*26,'I',cI,20);
+    s+=(uB?ask(M[0],M[1],cB):sym(M[0],M[1],15,B,cB))+txt(M[0]+m[0]*32,M[1]+m[1]*32,'M','var(--ink)',18)}
+  else{const M=[cx+m[0]*85,cy+m[1]*85],b=sv(B);
+    s+=`<circle cx="${cx}" cy="${cy}" r="85" fill="none" stroke="${cB}" stroke-width="2" stroke-dasharray="6 6" opacity=".45"/><circle cx="${cx}" cy="${cy}" r="21" fill="var(--rod)"/>`;
+    s+=uI?ask(cx,cy,cI):sym(cx,cy,13,I,cI)+txt(cx+28,cy+28,'I',cI,20);
+    s+=`<circle cx="${M[0]}" cy="${M[1]}" r="5" fill="var(--ink)"/>`+txt(cx+m[0]*112,cy+m[1]*112,'M','var(--ink)',18);
+    s+=uB?ask(M[0]-m[0]*0+b[0]*0,M[1],cB):arrow(M[0]-b[0]*32,M[1]-b[1]*32,M[0]+b[0]*32,M[1]+b[1]*32,cB,5)}
+  return s}
+
+function coilSVG(o){
+  const cx=200,cy=150,n=6,sp=24,x0=cx-n*sp/2,x1=x0+n*sp,R=(x,y)=>o.v?[cx-(y-cy),cy+(x-cx)]:[x,y];
+  let bk='',fr='',ar='';
+  for(let i=0;i<n;i++){const x=x0+i*sp;fr+=`<path d="M${x} ${cy-50}A14 50 0 0 1 ${x+8} ${cy+50}"/>`;bk+=`<path d="M${x+8} ${cy+50}A14 50 0 0 1 ${x+sp} ${cy-50}"/>`;
+    if(o.arrows===true)ar+=arrow(x+18,cy+10*o.s,x+18,cy-10*o.s,cI,3.5)}
+  let g=`<g fill="none" stroke="var(--rod)" stroke-linecap="round"><g stroke-width="4" opacity=".4">${bk}</g><path d="M${x0} ${cy-50}l-16-26M${x1} ${cy-50}l16-26" stroke-width="5"/></g>`;
+  if(o.field)g+=arrow(o.s>0?x1-4:x0+4,cy,o.s>0?x0+4:x1-4,cy,cB,5);
+  g+=`<g fill="none" stroke="var(--rod)" stroke-width="6" stroke-linecap="round">${fr}</g>`+ar;
+  if(o.outer)for(const k of[1,-1]){const y0=cy-22*k,yc=cy-130*k,ym=cy-103*k;g+=`<path d="M${x0-6} ${y0}C${x0-90} ${yc} ${x1+90} ${yc} ${x1+6} ${y0}" fill="none" stroke="${cB}" stroke-width="2.5" stroke-dasharray="7 6"/>`+arrow(o.s>0?188:212,ym,o.s>0?212:188,ym,cB,3)}
+  let s=`<g${o.v?` transform="rotate(90 ${cx} ${cy})"`:''}>${g}</g>`;
+  if(o.arrows==='ask'){const p=R(x0+2*sp+18,cy);s+=ask(p[0],p[1],cI)}
+  [['A',x0-28],['B',x1+28]].forEach(([e,x])=>{const p=R(x,cy);
+    if(o.poles){const P=(e==='A')===(o.s>0)?'N':'S',l=R(x,cy-36);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="var(--${P})"/>`+txt(p[0],p[1],P,'#fff',18)+txt(l[0],l[1],e,'var(--ink)',18)}
+    else s+=txt(p[0],p[1],e,'var(--ink)',22)});
+  const cd=o.v?(o.s>0?'U':'D'):(o.s>0?'L':'R'),comp=c=>{const d=sv(cd),p=[d[1],-d[0]],[x,y]=c;let t=`<circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    if(o.comp==='ask')return t+txt(x,y,'?','var(--ink)',18);
+    return t+`<polygon points="${[[x+d[0]*12,y+d[1]*12],[x+p[0]*4,y+p[1]*4],[x-p[0]*4,y-p[1]*4]].map(q=>q.map(f1).join(',')).join(' ')}" fill="var(--N)"/><polygon points="${[[x-d[0]*12,y-d[1]*12],[x+p[0]*4,y+p[1]*4],[x-p[0]*4,y-p[1]*4]].map(q=>q.map(f1).join(',')).join(' ')}" fill="#9aa3b8"/>`};
+  if(o.comp){s+=comp(R(x1+64,cy));if(o.compA)s+=comp(R(x0-64,cy))}
+  return s}
+
+/* thí nghiệm đầu trang */
+let hs=1,hB='R',hI='I';
+const h1=()=>{$('h1s').innerHTML=coilSVG({s:hs,arrows:true,field:true,poles:true,outer:true,comp:'show',compA:true});const N=hs>0?'A':'B';
+  $('h1c').textContent=`Dòng điện ở mặt trước vòng dây chạy ${hs>0?'lên':'xuống'}, ngón cái tay phải chỉ về đầu ${N}: đầu ${N} là cực Bắc, hai kim nam châm cùng quay theo.`};
+const h2=()=>{const F=X(hI,hB);$('h2s').innerHTML=lhSVG({B:hB,I:hI,F},true);$('h2c').textContent=`Dòng điện ${NAME[hI]}, đường sức ${NAME[hB]}: lực điện từ ${NAME[F]}.`;
+  const g=$('h2s').querySelector('.cond'),d=sv(F);requestAnimationFrame(()=>requestAnimationFrame(()=>g.style.transform=`translate(${d[0]*14}px,${d[1]*14}px)`))};
+$('h1b').onclick=()=>{hs=-hs;h1()};$('h2i').onclick=()=>{hI=hI==='I'?'O':'I';h2()};$('h2m').onclick=()=>{hB=hB==='R'?'L':'R';h2()};
+h1();h2();
+
+/* hình bàn tay */
+const sk='#f2c095',sd='#d99a68';
+$('lhand').innerHTML=`<rect x="138" y="228" width="72" height="80" rx="12" fill="${sk}"/><rect x="132" y="272" width="84" height="40" fill="var(--band)"/>
+<rect x="44" y="168" width="96" height="30" rx="15" fill="${sd}"/><rect x="118" y="128" width="110" height="118" rx="32" fill="${sk}"/>
+${[[124,56],[150,40],[177,50],[204,76]].map(([x,t])=>`<rect x="${x}" y="${t}" width="23" height="${150-t}" rx="11.5" fill="${sk}"/><path d="M${x+5} ${t+30}h13M${x+5} ${t+58}h13" stroke="${sd}" stroke-width="2" stroke-linecap="round"/>`).join('')}
+<path d="M138 210q35 14 70-4" stroke="${sd}" stroke-width="2.5" fill="none"/>
+${[[205,190],[270,80],[278,210],[60,250],[62,100]].map(([x,y])=>sym(x,y,14,'I',cB)).join('')}${txt(292,46,'B',cB,22)}
+${arrow(161,290,161,26,cI,6)}${txt(186,22,'I',cI,22)}${arrow(122,183,26,183,cF,6)}${txt(36,160,'F',cF,22)}`;
+const ell=(y,a)=>{const e=[200+70*Math.cos(1.05)-0,0];const px=160+70*Math.cos(1.05),py=y+16*Math.sin(1.05),dx=70*Math.sin(1.05),dy=-16*Math.cos(1.05),L=Math.hypot(dx,dy);
+  return `<path d="M90 ${y}A70 16 0 0 1 230 ${y}" fill="none" stroke="${cB}" stroke-width="3" stroke-dasharray="6 5" opacity=".6"/><path d="M230 ${y}A70 16 0 0 1 90 ${y}" fill="none" stroke="${cB}" stroke-width="4"/>`+arrow(px-dx/L*14,py-dy/L*14,px+dx/L*12,py+dy/L*12,cB,4)};
+$('rhand').innerHTML=`<line x1="160" y1="8" x2="160" y2="292" stroke="var(--rod)" stroke-width="9" stroke-linecap="round"/>${ell(64,1)}${ell(250,1)}
+<rect x="0" y="146" width="40" height="58" fill="var(--band)"/><rect x="34" y="150" width="96" height="50" rx="10" fill="${sk}"/>
+<rect x="104" y="128" width="78" height="88" rx="26" fill="${sk}"/>${[132,152,172,192].map(y=>`<rect x="138" y="${y}" width="78" height="19" rx="9.5" fill="${sk}" stroke="${sd}" stroke-width="2"/>`).join('')}
+<rect x="146" y="92" width="24" height="64" rx="12" fill="${sd}"/><rect x="148" y="94" width="20" height="58" rx="10" fill="${sk}"/>
+${arrow(160,60,160,14,cI,5)}${txt(180,22,'I',cI,22)}${txt(258,52,'B',cB,22)}`;
+$('rcoil').innerHTML=coilSVG({s:1,arrows:true,field:true,poles:true,comp:'show'});
+
+/* luyện tập */
+const T={wire:'Dây dẫn thẳng',coil:'Ống dây',lh:'Bàn tay trái'},perp=a=>K.filter(k=>dot(a,k)===0);
+const blank=()=>({topic:'all',mode:'free',st:{wire:[0,0],coil:[0,0],lh:[0,0]},streak:0,best:0});
+let P=blank();try{const o=JSON.parse(localStorage.getItem('vatli-co-phanh'));if(o&&o.st&&o.st.lh)P=Object.assign(blank(),o)}catch{}
+const save=()=>{try{localStorage.setItem('vatli-co-phanh',JSON.stringify(P))}catch{}};
+let q,ans=null,test=null,hintOn=false;
+function gen(t){
+  if(t==='wire'){const I=pick(K),r=pick(perp(I).filter(flat));return{t,I,r,B:X(I,r),u:Math.random()<.65?'B':'I'}}
+  if(t==='lh'){const B=pick(K),I=pick(perp(B));return{t,B,I,F:X(I,B),u:pick(['F','F','I','B'])}}
+  return{t:'coil',v:Math.random()<.4,s:pick([1,-1]),ask:pick(['pole','pole','compass','current'])}}
+const right=q=>q.t==='wire'?q[q.u]:q.t==='lh'?q[q.u]:q.ask==='pole'?(q.s>0?'A':'B'):q.ask==='compass'?(q.v?(q.s>0?'U':'D'):(q.s>0?'L':'R')):(q.v?(q.s>0?'R':'L'):(q.s>0?'U':'D'));
+const opts=q=>{if(q.t==='coil'){if(q.ask==='pole')return[['A','A','Đầu A là cực Bắc'],['B','B','Đầu B là cực Bắc']];const ks=q.ask==='compass'?(q.v?'UD':'LR'):(q.v?'RL':'UD');return[...ks].map(k=>[k,SYM[k],SHORT[k]])}
+  return['U','D','L','R','O','I'].map(k=>[k,SYM[k],SHORT[k]])};
+const prompt=q=>({wire:{B:'Dây dẫn thẳng dài có dòng điện chạy qua. Đường sức từ tại điểm M có chiều nào?',I:'Biết chiều đường sức từ tại điểm M như hình. Dòng điện trong dây dẫn có chiều nào?'},
+  lh:{F:'Dây dẫn có dòng điện đặt trong từ trường. Lực điện từ tác dụng lên dây có chiều nào?',I:'Biết chiều lực điện từ F tác dụng lên dây. Dòng điện trong dây có chiều nào?',B:'Biết chiều dòng điện I và lực điện từ F. Đường sức từ có chiều nào?'},
+  coil:{pole:'Mũi tên đỏ chỉ chiều dòng điện ở mặt trước các vòng dây. Đầu nào của ống dây là cực Bắc (N)?',compass:'Kim nam châm đặt gần đầu B, trên trục ống dây. Cực Bắc của kim chỉ về phía nào?',current:`Biết đầu ${q.s>0?'A':'B'} của ống dây là cực Bắc (N). Dòng điện ở mặt trước các vòng dây chạy theo chiều nào?`}})[q.t][q.u||q.ask];
+function explain(q){
+  if(q.t==='wire')return q.u==='B'?`Nắm tay phải, ngón cái đặt dọc theo dây và chỉ chiều dòng điện (${NAME[q.I]}). Bốn ngón khum lại vòng qua M: tại M, đường sức ${NAME[q.B]}.`
+    :`Khum bốn ngón tay phải vòng qua M theo đúng chiều đường sức (${NAME[q.B]}). Ngón cái khi đó chỉ chiều dòng điện: ${NAME[q.I]}.`;
+  if(q.t==='lh')return{F:`Đặt bàn tay trái cho đường sức (${NAME[q.B]}) đâm vào lòng bàn tay, cổ tay → ngón giữa theo dòng điện (${NAME[q.I]}). Ngón cái choãi ra 90° chỉ lực: ${NAME[q.F]}.`,
+    I:`Lòng bàn tay trái hứng đường sức (${NAME[q.B]}), xoay tay cho ngón cái theo chiều lực (${NAME[q.F]}). Chiều cổ tay → ngón giữa lúc đó là chiều dòng điện: ${NAME[q.I]}.`,
+    B:`Đặt bàn tay trái cho ngón giữa theo dòng điện (${NAME[q.I]}) và ngón cái theo lực (${NAME[q.F]}). Đường sức phải đâm vào lòng bàn tay, tức là ${NAME[q.B]}.`}[q.u];
+  const N=q.s>0?'A':'B',S=q.s>0?'B':'A';
+  if(q.ask==='current')return`Đầu ${N} là cực Bắc nên trong lòng ống, đường sức hướng về đầu ${N}. Nắm tay phải cho ngón cái chỉ về đầu ${N}; bốn ngón tay cho biết dòng điện ở mặt trước chạy ${NAME[right(q)]}.`;
+  let t=`Nắm tay phải cho bốn ngón tay theo chiều dòng điện trong các vòng dây; ngón cái chỉ về đầu ${N}. Đường sức đi ra từ cực Bắc nên đầu ${N} là cực N, đầu ${S} là cực S.`;
+  return q.ask==='compass'?t+` Trên trục ống, kim nằm dọc theo đường sức nên cực Bắc của kim chỉ ${NAME[right(q)]}.`:t}
+const HINT={wire:'Nắm tay phải: ngón cái dọc theo dây, chỉ chiều dòng điện; bốn ngón khum lại là chiều đường sức. Thử đặt tay thật lên hình.',
+  coil:'Nắm tay phải: bốn ngón theo chiều dòng điện trong vòng dây, ngón cái chỉ chiều đường sức trong lòng ống, tức là chỉ về cực Bắc.',
+  lh:'Bàn tay trái: đường sức đâm vào lòng bàn tay, cổ tay → ngón giữa là dòng điện, ngón cái choãi 90° là lực. Nếu B nằm ngang trên hình, nhớ đường sức đi từ N sang S.'};
+const render=(q,show)=>q.t==='wire'?wireSVG(q,show):q.t==='lh'?lhSVG(q,show):coilSVG({v:q.v,s:q.s,arrows:q.ask==='current'&&!show?'ask':true,field:show,poles:show||q.ask==='current',comp:q.ask==='compass'?(show?'show':'ask'):null});
+
+function draw(){
+  $('qa').hidden=false;$('res').hidden=true;
+  $('qn').textContent=(test?`Câu ${Math.min(test.i+(ans?0:1),10)}/10 · `:'')+T[q.t];
+  $('dots').innerHTML=test?Array.from({length:10},(_,i)=>`<i class="${test.r[i]===1?'ok':test.r[i]===0?'no':''}"></i>`).join(''):'';
+  $('qt').textContent=prompt(q);$('qs').innerHTML=render(q,!!ans);const a=right(q);
+  $('opts').innerHTML=opts(q).map(([k,s,t],i)=>`<button id="o-${k}" data-k="${k}" ${ans?'disabled':''} class="${ans?(k===a?'ok':k===ans?'no':''):''}" aria-label="${i+1}: ${t}"><span>${s}</span>${t}</button>`).join('');
+  $('fb').innerHTML=ans?`<b class="${ans===a?'ok':'no'}">${ans===a?'Chính xác!':'Chưa đúng. Đáp án: '+opts(q).find(o=>o[0]===a)[2]+'.'}</b>${explain(q)}`:'';
+  $('hx').hidden=!hintOn;$('hx').textContent=HINT[q.t];$('next').disabled=!ans;
+  ['all','wire','coil','lh'].forEach(t=>$('tp-'+t).setAttribute('aria-pressed',P.topic===t));['free','test'].forEach(m=>$('md-'+m).setAttribute('aria-pressed',P.mode===m));
+  stats()}
+function stats(){const c=Object.values(P.st).reduce((s,x)=>s+x[0],0),t=Object.values(P.st).reduce((s,x)=>s+x[1],0);
+  $('s1').textContent=`${c}/${t}`;$('s2').textContent=P.streak;$('s3').textContent=P.best;
+  $('bars').innerHTML=Object.keys(T).map(k=>{const[a,b]=P.st[k],p=b?Math.round(a/b*100):0;return`<div class="bar"><span>${T[k]}</span><div><i style="width:${p}%"></i></div><span>${b?p+'%':'chưa làm'}</span></div>`}).join('')}
+function choose(k){if(ans)return;ans=k;const ok=k===right(q);P.st[q.t][1]++;if(ok){P.st[q.t][0]++;P.streak++;P.best=Math.max(P.best,P.streak)}else P.streak=0;
+  if(test){test.r[test.i]=ok?1:0;test.i++}save();draw();$('next').focus({preventScroll:true})}
+function next(){if(test&&test.i>=10){const n=test.r.filter(x=>x===1).length;$('qa').hidden=true;$('res').hidden=false;$('rs').textContent=`${n}/10`;
+  $('rm').textContent=n>=9?'Xuất sắc! Tay em đã nhớ quy tắc rồi.':n>=7?'Khá vững. Đọc lại lời giải các câu sai rồi làm bài mới nhé.':'Đọc lại phần hướng dẫn, đặt tay thật theo hình và thử lần nữa nhé.';return}
+  q=gen(P.topic==='all'?pick(Object.keys(T)):P.topic);ans=null;hintOn=false;draw()}
+const restart=()=>{test=P.mode==='test'?{i:0,r:[]}:null;next()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.k)};
+$('next').onclick=next;$('again').onclick=restart;$('hint').onclick=()=>{hintOn=!hintOn;$('hx').hidden=!hintOn};
+['all','wire','coil','lh'].forEach(t=>$('tp-'+t).onclick=()=>{P.topic=t;save();restart()});
+['free','test'].forEach(m=>$('md-'+m).onclick=()=>{P.mode=m;save();restart()});
+$('clr').onclick=()=>{const t=P.topic,m=P.mode;P=blank();P.topic=t;P.mode=m;save();restart()};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||$('qa').hidden)return;const r=$('luyen-tap').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const i='123456'.indexOf(e.key);if(i>=0&&!ans){const o=opts(q)[i];if(o)choose(o[0])}
+  else if(e.key==='Enter'&&ans&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();next()}});
+const hot=window.claude?.hot;
+const start=d=>{if(d&&d.q){q=d.q;ans=d.ans;test=d.test;draw()}else restart();hot?.snapshot?.(()=>({q,ans,test}))};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let gl=false;try{const c=document.createElement('canvas');gl=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch{}
+if(window.THREE&&THREE.OrbitControls&&gl){
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),UP=V(0,1,0),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,views=[];
+const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.05},o));
+const mt={cu:M(0xc98446,{metalness:.45,roughness:.35}),I:M(0xe2381f),B:M(0x1764e8),Bl:M(0x1764e8,{transparent:true,opacity:.3}),F:M(0xc21aa8),sk:M(0xf2c095,{roughness:.75}),sk2:M(0xe8b07f,{roughness:.75}),pf:M(0xf9dcc0,{roughness:.85}),N:M(0xe0342a),S:M(0x2256d8)};
+function cyl(a,b,r,m){const d=b.clone().sub(a),L=d.length(),o=new T.Mesh(new T.CylinderGeometry(r,r,L,18),m);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(UP,d.normalize());return o}
+function cap(a,b,r,m){const g=new T.Group();g.add(cyl(a,b,r,m));for(const p of[a,b]){const s=new T.Mesh(new T.SphereGeometry(r,18,12),m);s.position.copy(p);g.add(s)}return g}
+function arr(len,r,m){const g=new T.Group();g.add(cyl(V(0,0,0),V(0,len-r*5,0),r,m));const c=new T.Mesh(new T.ConeGeometry(r*2.6,r*6,18),m);c.position.y=len-r*3;g.add(c);return g}
+function label(t,col,h=.4){const cv=document.createElement('canvas'),x=cv.getContext('2d'),f='700 72px Lexend, "Be Vietnam Pro", sans-serif';x.font=f;const w=Math.ceil(x.measureText(t).width)+40;cv.width=w;cv.height=112;
+  x.font=f;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=16;x.strokeStyle='rgba(255,255,255,.95)';x.strokeText(t,w/2,58);x.fillStyle=col;x.fillText(t,w/2,58);
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(h*w/112,h,1);s.renderOrder=10;return s}
+function flow(curve,n,m,r,lm,sp=.12){const g=new T.Group(),cs=[];if(lm)g.add(new T.Mesh(new T.TubeGeometry(curve,160,r*.2,8,!!curve.closed),lm));
+  for(let i=0;i<n;i++){const c=new T.Mesh(new T.ConeGeometry(r,r*2.6,16),m);g.add(c);cs.push(c)}
+  const o={g,sign:1,upd(t){cs.forEach((c,i)=>{const u=((i/n+t*sp*o.sign)%1+1)%1;c.position.copy(curve.getPointAt(u));c.quaternion.setFromUnitVectors(UP,curve.getTangentAt(u).multiplyScalar(o.sign))})}};o.upd(0);return o}
+function view(el,cam){const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));el.prepend(r.domElement);
+  const sc=new T.Scene(),ca=new T.PerspectiveCamera(38,1,.1,100),ct=new T.OrbitControls(ca,r.domElement);
+  ca.position.copy(cam);ct.enableDamping=true;ct.enablePan=false;ct.minDistance=3.5;ct.maxDistance=15;
+  sc.add(new T.HemisphereLight(0xffffff,0x7080a0,.85));const d=new T.DirectionalLight(0xffffff,.7);d.position.set(3,6,5);sc.add(d);
+  const v={r,sc,ca,ct,vis:true,ups:[],home:cam.clone(),reset(){ca.position.copy(v.home);ct.target.set(0,0,0);ct.update()}};
+  const fit=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);ca.aspect=w/h;ca.fov=ca.aspect<1.15?Math.min(64,38*1.15/ca.aspect):38;ca.updateProjectionMatrix()};
+  const ro=new ResizeObserver(fit);ro.observe(el);fit();const io=new IntersectionObserver(e=>{v.vis=e[0].isIntersecting});io.observe(el);views.push(v);return v}
+/* nắm tay phải: ngón cái theo trục +Y, bốn ngón khum ngược chiều kim đồng hồ khi nhìn từ đầu ngón cái */
+function fist(r,t,tl){const g=new T.Group(),R=r+t,st=t*2.2,top=st*1.5;
+  for(let i=0;i<4;i++){const y=top-i*st,m=new T.Mesh(new T.TorusGeometry(R,t*.97,12,48,Math.PI*1.5),mt.sk);m.rotation.x=-Math.PI/2;m.position.y=y;g.add(m);
+    const tip=new T.Mesh(new T.SphereGeometry(t*.97,14,10),mt.sk);tip.position.set(0,y,R);g.add(tip)}
+  const pw=t*3.2,ph=st*4,pd=t*5,palm=new T.Mesh(new T.BoxGeometry(pw,ph,pd),mt.sk2);palm.position.set(R+pw*.35,0,-pd*.25);g.add(palm);
+  g.add(cap(V(R+pw*.6,-ph*.3,-pd*.2),V(R+pw*.6+t*6,-ph*1.3,-pd*.2),t*1.9,mt.sk2));
+  const a=-.45,x=R*Math.cos(a),z=-R*Math.sin(a);g.add(cap(V(x+t*.5,top-st*.5,z),V(x,top+tl,z),t*1.05,mt.sk));
+  const l=label('Ngón cái','#7a4320',.28);l.position.set(x+.15,top+tl+t*2.6,z);g.add(l);return g}
+/* bàn tay trái: lòng bàn tay hướng +Z, bốn ngón theo +Y, ngón cái theo -X */
+function leftHand(){const g=new T.Group();g.add(new T.Mesh(new T.BoxGeometry(.8,.82,.17),mt.sk2));
+  const pf=new T.Mesh(new T.CircleGeometry(.3,32),mt.pf);pf.position.z=.09;g.add(pf);
+  [[-.3,.6],[-.1,.7],[.1,.64],[.3,.5]].forEach(([x,l])=>g.add(cap(V(x,.4,0),V(x,.4+l,0),.085,mt.sk)));
+  g.add(cap(V(-.34,-.12,.02),V(-.92,-.04,.02),.095,mt.sk));g.add(cap(V(0,-.42,0),V(0,-1,0),.2,mt.sk2));
+  const l=label('Lòng bàn tay','#7a4320',.24);l.position.set(.1,-.05,.25);g.add(l);return g}
+
+/* cảnh 1: dây dẫn thẳng và ống dây */
+$('w3a').hidden=false;$('fbA').hidden=true;$('w3b').hidden=false;$('fbB').hidden=true;
+const A=view($('v3a'),V(4.3,2.7,7.6));let cur=1,cs=1,mode='wire',hA=true;
+const W=new T.Group(),C=new T.Group();A.sc.add(W,C);
+W.add(cyl(V(0,-2.4,0),V(0,2.4,0),.06,mt.cu));
+const wI=flow(new T.LineCurve3(V(0,-2.4,0),V(0,2.4,0)),7,mt.I,.1,null,.16);W.add(wI.g);
+const rings=[];for(const y of[-1.6,1.6])for(const R of[.62,1.05]){const p=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;p.push(V(R*Math.cos(a),y,-R*Math.sin(a)))}
+  const f=flow(new T.CatmullRomCurve3(p,true),R>1?5:3,mt.B,.075,mt.Bl,.08);rings.push(f);W.add(f.g)}
+const wh=fist(.2,.085,.95);W.add(wh);
+const wl1=label('I','#e2381f',.5),wl2=label('B','#1764e8',.5);wl2.position.set(1.3,1.6,0);W.add(wl1,wl2);
+const NT=8,R0=.8,HL=1.5,hp=[];for(let i=0;i<=480;i++){const u=i/480,a=u*NT*Math.PI*2;hp.push(V(-HL+2*HL*u,R0*Math.cos(a),R0*Math.sin(a)))}
+const hc=new T.CatmullRomCurve3(hp);C.add(new T.Mesh(new T.TubeGeometry(hc,700,.045,8,false),mt.cu));
+C.add(cyl(hp[0],hp[0].clone().add(V(-.1,.9,0)),.045,mt.cu),cyl(hp[480],hp[480].clone().add(V(.1,.9,0)),.045,mt.cu));
+const cI=flow(hc,48,mt.I,.065,null,.025);C.add(cI.g);
+const cB=[];for(const[y,z]of[[0,0],[.36,0],[-.36,0],[0,.36],[0,-.36]]){const f=flow(new T.LineCurve3(V(-2,y,z),V(2,y,z)),3,mt.B,.07,mt.Bl);cB.push(f);C.add(f.g)}
+for(let k=0;k<4;k++){const ph=k*Math.PI/2+Math.PI/4,p=[[1.85,.3],[2.5,.95],[2.3,1.85],[0,2.35],[-2.3,1.85],[-2.5,.95],[-1.85,.3]].map(([x,r])=>V(x,r*Math.cos(ph),r*Math.sin(ph)));
+  const f=flow(new T.CatmullRomCurve3(p),3,mt.B,.07,mt.Bl,.09);cB.push(f);C.add(f.g)}
+const cN=label('N','#e0342a',.6),cS=label('S','#2256d8',.6);C.add(cN,cS);
+const ch=fist(1,.13,1.35);C.add(ch);
+function setA(){W.visible=mode==='wire';C.visible=!W.visible;
+  wI.sign=cur;rings.forEach(f=>f.sign=cur);wh.rotation.x=cur>0?0:Math.PI;wl1.position.set(.34,cur>0?2.1:-2.1,0);
+  cI.sign=cs;cB.forEach(f=>f.sign=cs);ch.rotation.z=cs>0?-Math.PI/2:Math.PI/2;cN.position.set(cs*1.6,-1.35,0);cS.position.set(-cs*1.6,-1.35,0);
+  wh.visible=ch.visible=hA;$('a-hand').textContent=hA?'Ẩn bàn tay':'Hiện bàn tay';
+  for(const x of['wire','coil'])$('a-'+x).setAttribute('aria-pressed',mode===x);
+  $('c3a').textContent=mode==='wire'?`Dòng điện chạy ${cur>0?'lên':'xuống'}: ngón cái tay phải chỉ ${cur>0?'lên':'xuống'}, bốn ngón khum lại theo chiều đường sức, ${cur>0?'ngược':'cùng'} chiều kim đồng hồ khi nhìn từ trên xuống.`
+    :'Bốn ngón tay phải khum theo chiều dòng điện chạy trong các vòng dây; ngón cái chỉ chiều đường sức trong lòng ống, về đầu N. Đường sức đi ra ở cực Bắc, vòng bên ngoài rồi đi vào cực Nam.'}
+$('a-wire').onclick=()=>{mode='wire';A.home=V(4.3,2.7,7.6);A.reset();setA()};
+$('a-coil').onclick=()=>{mode='coil';A.home=V(3.2,3,7.4);A.reset();setA()};
+$('a-flip').onclick=()=>{if(mode==='wire')cur=-cur;else cs=-cs;setA()};
+$('a-hand').onclick=()=>{hA=!hA;setA()};$('a-home').onclick=()=>A.reset();
+A.ups.push(t=>{if(W.visible){wI.upd(t);rings.forEach(f=>f.upd(t))}else{cI.upd(t);cB.forEach(f=>f.upd(t))}});setA();
+
+/* cảnh 2: quy tắc bàn tay trái */
+const B=view($('v3b'),V(2.9,2.5,6.2));let is=1,bs=1,hB=true,tg=V(0,0,0);
+const mL=new T.Mesh(new T.BoxGeometry(.7,1.6,1.6),mt.N),mR=new T.Mesh(new T.BoxGeometry(.7,1.6,1.6),mt.S);mL.position.x=-1.8;mR.position.x=1.8;B.sc.add(mL,mR);
+const bN=label('N','#e0342a',.6),bS=label('S','#2256d8',.6),bB=label('B','#1764e8',.5);bB.position.set(-.95,.8,-.5);B.sc.add(bN,bS,bB);
+const fl=[];for(const y of[-.5,0,.5])for(const z of[-.5,0,.5]){if(!y&&!z)continue;const f=flow(new T.LineCurve3(V(-1.44,y,z),V(1.44,y,z)),2,mt.B,.06,mt.Bl,.15);fl.push(f);B.sc.add(f.g)}
+const rod=new T.Group();B.sc.add(rod);rod.add(cyl(V(0,0,-1.7),V(0,0,1.7),.075,mt.cu));
+const rI=flow(new T.LineCurve3(V(0,0,-1.7),V(0,0,1.7)),6,mt.I,.11,null,.14);rod.add(rI.g);
+const fa=arr(1.15,.055,mt.F),fL=label('F','#c21aa8',.5),iL=label('I','#e2381f',.5),lh=leftHand();rod.add(fa,fL,iL,lh);
+function setB(){const I=V(0,0,is),Bv=V(bs,0,0),F=I.clone().cross(Bv);
+  rI.sign=is;fl.forEach(f=>f.sign=bs);mL.material=bs>0?mt.N:mt.S;mR.material=bs>0?mt.S:mt.N;bN.position.set(-1.8*bs,1.15,0);bS.position.set(1.8*bs,1.15,0);
+  fa.quaternion.setFromUnitVectors(UP,F);fa.position.copy(F).multiplyScalar(.1);fL.position.copy(F).multiplyScalar(1.45);iL.position.set(.3,.3,1.5*is);tg=F.clone().multiplyScalar(.32);
+  lh.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(F.clone().negate(),I,Bv.clone().negate()));lh.position.copy(I).multiplyScalar(.15).addScaledVector(Bv,-.3);lh.visible=hB;
+  $('b-hand').textContent=hB?'Ẩn bàn tay':'Hiện bàn tay';
+  $('c3b').textContent=`Đường sức đi từ cực N sang cực S và đâm vào lòng bàn tay trái; dòng điện chạy ${is>0?'về phía em':'ra xa em'} theo chiều cổ tay → ngón giữa; ngón cái chỉ lực ${F.y>0?'hướng lên':'hướng xuống'}, dây bị đẩy theo.`}
+$('b-i').onclick=()=>{is=-is;setB()};$('b-m').onclick=()=>{bs=-bs;setB()};$('b-hand').onclick=()=>{hB=!hB;setB()};$('b-home').onclick=()=>B.reset();
+B.ups.push(t=>{rI.upd(t);fl.forEach(f=>f.upd(t));rod.position.lerp(tg,calm?1:.08)});setB();
+
+const t0=performance.now(),loop=ms=>{requestAnimationFrame(loop);const t=calm?0:(ms-t0)/1000;for(const v of views){if(!v.vis)continue;v.ct.update();v.ups.forEach(f=>f(t));v.r.render(v.sc,v.ca)}};requestAnimationFrame(loop);
+}
+}
+</script>
+</body></html>
